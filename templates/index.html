@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Voice Clips</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>📁 Upload a Voice File</h2>
+    <form method="POST" action="/upload" enctype="multipart/form-data">
+        <input type="file" name="file" accept=".wav,.mp3,.m4a" required>
+        <button type="submit">Upload</button>
+    </form>
+
+    <h3>🎧 Uploaded Clips with Emotions:</h3>
+    <ul>
+        {% for file in files %}
+        <li>
+            <audio controls src="{{ url_for('serve_clip', filename=file.filename) }}"></audio><br>
+            <strong>{{ file.filename }}</strong> - <em>{{ file.emotion }}</em> ({{ file.timestamp }})
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
